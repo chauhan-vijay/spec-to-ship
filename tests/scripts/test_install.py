@@ -25,7 +25,6 @@ EXPECTED_SKILLS = {
     "s2-build",
     "s2-code-review",
     "s2-grill",
-    "s2-profile",
     "s2-security-review",
     "s2-ship",
 }

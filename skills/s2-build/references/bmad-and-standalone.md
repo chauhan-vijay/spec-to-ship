@@ -8,7 +8,7 @@
 | PRD & Epics | `s2-agent-pm` (`_s2s-docs/prd.md`) | — |
 | Architecture & ADRs | `s2-agent-architect` (`_s2s-docs/architecture.md`) | — |
 | Story Slicing & Backlog | `s2-agent-po` (`_s2s-output/*.md`) | `_bmad-output/**/tickets/` |
-| Profile & Templates | `s2-profile` (`_s2s/profile.toml`) | — |
+| Profile & Templates | `s2-assistant` (`_s2s/profile.toml`) | — |
 | Spec Hardening | `s2-grill` | — |
 | Unit Tests & Code (TDD) | `s2-agent-dev` | `bmad-build` (only if `_bmad` is explicitly used) |
 | Code Review (Diff vs. Spec) | `s2-code-review` | `bmad-code-review` (only if `_bmad` is explicitly used) |

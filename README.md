@@ -42,8 +42,7 @@ Once set up, **`s2-assistant`** recommends the exact skill to run next based on 
 
 | Skill | Stage | What It Does |
 | --- | --- | --- |
-| `s2-assistant` | Getting Started | Sets up your project profile and context with confirmation, then guides you to the right next skill. |
-| `s2-profile` | Getting Started | Captures your repository's branch, release notes, pull request, and verification conventions. |
+| `s2-assistant` | Getting Started | Sets up your project profile, templates, and context with confirmation, then guides you to the right next skill. |
 | `s2-agent-analyst` | Discovery | Defines the problem, target users, scope boundaries, and impact on existing systems. |
 | `s2-agent-pm` | Planning | Turns the brief into prioritized requirements, epics, milestones, and delivery risks. |
 | `s2-agent-architect` | Design | Designs system boundaries, data models, interfaces, and key technical decisions. |

@@ -157,7 +157,7 @@ def detect_tools() -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Detect repo traits for s2-profile.")
+    parser = argparse.ArgumentParser(description="Detect repo traits for s2-assistant.")
     parser.add_argument("--repo-root", default=".", help="Path to repository root.")
     args = parser.parse_args()
 

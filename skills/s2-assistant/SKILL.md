@@ -1,12 +1,12 @@
 ---
 name: s2-assistant
-description: 'Interactive S2 guide that checks/sets up `_s2s/profile.toml` and minimal `_s2s-docs/project-context.md` (via sub-agent review for brownfield or one-by-one Q&A for greenfield) and recommends which `s2-*` skill to run next. Use when the user says "s2 assistant", "help", "what should I do next", "how do I start", or when `_s2s/profile.toml` is missing.'
+description: 'Interactive S2 guide that creates or updates `_s2s/profile.toml`, `_s2s/templates/`, and minimal `_s2s-docs/project-context.md` (via auto-detection and sub-agent review for brownfield or one-by-one Q&A for greenfield), and recommends which `s2-*` skill to run next. Use when the user says "s2 assistant", "create skill profile", "init s2 profile", "configure story swarm", "help", "what should I do next", "how do I start", or when `_s2s/profile.toml` is missing.'
 ---
 # S2 Assistant
 
-Your starting point for `spec-to-ship` (`s2-*`). Ensures `_s2s/profile.toml` and a minimal `_s2s-docs/project-context.md` are set up and confirmed, then guides you to the right `s2-*` skill for your **greenfield** or **brownfield** repository.
+Your starting point for `spec-to-ship` (`s2-*`). Creates or updates `_s2s/profile.toml`, `_s2s/templates/`, and a minimal `_s2s-docs/project-context.md` so `s2-build` and `s2-ship` run with your repository's exact branch, changelog, PR, spec, and verification conventions, then guides you to the right `s2-*` skill for your **greenfield** or **brownfield** repository.
 
-`{repo-root}` is the git repository root (or current working directory).
+`{skill-root}` is the directory containing this `SKILL.md`. `{repo-root}` is the git repository root (`git rev-parse --show-toplevel`, or current working directory).
 
 ## Workflow
 
@@ -15,13 +15,14 @@ Your starting point for `spec-to-ship` (`s2-*`). Ensures `_s2s/profile.toml` and
    - Check `{repo-root}/_s2s/` for `_s2s/profile.toml` and `_s2s/templates/`.
    - Check existing `_s2s-docs/` (`project-context.md`, `brief.md`, `prd.md`, `architecture.md`), `_s2s-output/` (or `stories.locations` in `_s2s/profile.toml`), and `git status` / current branch.
 
-2. **Set up `_s2s/` Profile & Minimal `_s2s-docs/project-context.md` (when missing):**
+2. **Set up or update `_s2s/` Profile, Templates & Minimal `_s2s-docs/project-context.md`:**
+   - Run this step when `_s2s/profile.toml` or `_s2s-docs/project-context.md` is missing, or when the user asks to configure/update the profile. If `_s2s/profile.toml` already exists and the user asks to update it, show diffs against current settings and confirm before overwriting.
    - Keep `_s2s-docs/project-context.md` **minimal** (<40 lines, terse bullets, no prose paragraphs or directory trees) so token usage stays low whenever `s2-agent-dev` and other skills load it.
    - **If Brownfield (existing codebase):**
-     1. Run `s2-profile` detection (`detect_profile.py --repo-root "{repo-root}"`) to gather default branch, stacks, test/lint/typecheck commands, and artifact paths.
+     1. Run `uv run "{skill-root}/scripts/detect_profile.py" --repo-root "{repo-root}"` (or `python3` if `uv` is unavailable) to gather default branch, stacks (`node`, `rust`, `python`, `go`, `java`), test/lint/typecheck commands, artifact/story paths, existing `CHANGELOG.md` or PR templates, and available security CLIs.
      2. Dispatch **read-only sub-agent(s)** (if supported by the host; otherwise perform a targeted read-only scan) to inspect entry points, persistence/ORM, test setup, and key conventions/constraints.
-     3. Present the proposed `_s2s/profile.toml` settings and minimal `_s2s-docs/project-context.md` draft to the user for **review**, and ask them to **confirm** (or adjust) before creating files.
-     4. Once confirmed, create `_s2s/profile.toml`, `_s2s/templates/` (`spec.md`, `pr.md`, `changelog.md`), and `_s2s-docs/project-context.md`.
+     3. Present one scannable summary of the proposed `_s2s/profile.toml` settings (`default_branch`, `branch_pattern`, `story_locations`, `spec_mode`, `changelog_path`, `pr_template_path`, `unit_test_cmd`, `e2e_test_cmd`, `security.scanners`) and minimal `_s2s-docs/project-context.md` draft to the user for **review**, and ask them to **confirm** (or adjust) before creating files.
+     4. Once confirmed, render `"{skill-root}/assets/profile.toml.tmpl"` to `{repo-root}/_s2s/profile.toml`, copy missing templates from `"{skill-root}/assets/spec.md.tmpl"`, `"{skill-root}/assets/pr.md.tmpl"`, and `"{skill-root}/assets/changelog.md.tmpl"` into `{repo-root}/_s2s/templates/` (`spec.md`, `pr.md`, `changelog.md`) without overwriting existing custom templates unless requested, and scaffold `{repo-root}/_s2s-docs/project-context.md` (from `"{skill-root}/assets/project-context.md.tmpl"` if missing). Verify `_s2s/profile.toml` parses cleanly.
    - **If Greenfield (new/empty project):**
      1. Ask the user for project details **one by one** (one question per turn, waiting for each answer and skipping any detail already provided):
         - **Goal & domain:** What are you building? (1–2 sentences)
@@ -30,7 +31,7 @@ Your starting point for `spec-to-ship` (`s2-*`). Ensures `_s2s/profile.toml` and
         - **Verification commands:** Unit test, E2E, lint/typecheck commands (or accept stack defaults)
         - **Workflow conventions:** Default branch, branch pattern, story location, and any key constraints
      2. Present a **compact summary** of the proposed `_s2s/profile.toml` and minimal `_s2s-docs/project-context.md`, and ask the user to **confirm** before saving.
-     3. Once confirmed, save `_s2s/profile.toml`, `_s2s/templates/`, and `_s2s-docs/project-context.md`.
+     3. Once confirmed, render `"{skill-root}/assets/profile.toml.tmpl"` to `{repo-root}/_s2s/profile.toml`, copy missing templates (`spec.md`, `pr.md`, `changelog.md`) from `"{skill-root}/assets/"` into `{repo-root}/_s2s/templates/`, and save `{repo-root}/_s2s-docs/project-context.md` (using `"{skill-root}/assets/project-context.md.tmpl"`). Verify `_s2s/profile.toml` parses cleanly.
 
 3. **Determine user intent & recommend the tailored skill path:**
    - **Greenfield (New Project / Idea):**

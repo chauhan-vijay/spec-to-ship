@@ -18,6 +18,6 @@ jobs:
         run: python3 scripts/install.py --validate
       - name: Run unit tests
         run: |
-          python3 -m unittest discover -s tests/s2-profile -v
+          python3 -m unittest discover -s tests/s2-assistant -v
           python3 -m unittest discover -s tests/s2-security-review -v
           python3 -m unittest discover -s tests/scripts -v

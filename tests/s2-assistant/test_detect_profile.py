@@ -1,4 +1,4 @@
-"""Unit tests for s2-profile detect_profile.py."""
+"""Unit tests for s2-assistant detect_profile.py."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 SCRIPT_PATH = (
     Path(__file__).resolve().parents[2]
     / "skills"
-    / "s2-profile"
+    / "s2-assistant"
     / "scripts"
     / "detect_profile.py"
 )
