@@ -11,7 +11,8 @@ Translate a discovery brief or product goal into an actionable Product Requireme
 ## Workflow
 
 1. **Load inputs:**
-   - Read `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first), `_s2s-docs/project-context.md`, `{repo-root}/_s2s-docs/brief.md` (if present), and any user-provided goals or existing roadmap/docs.
+   - Read `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first), `_s2s-docs/project-context.md`, any guidelines in `guidelines.dir` (`_s2s-docs/guidelines/`), `{repo-root}/_s2s-docs/brief.md` (if present), and any user-provided goals or existing roadmap/docs.
+   - If `[work_items].provider != "local"` or `[guidelines].sources` are configured and the user references an external epic/issue/doc (or asks to pull requirements), fetch it via the configured MCP/CLI/API.
    - If neither `_s2s-docs/brief.md` nor clear requirements exist, run `s2-agent-analyst` first or gather the problem, users, and constraints directly.
 2. **Define functional & non-functional requirements:**
    - Break the goal into clear capabilities with priority (`P0` must-have, `P1` should-have, `P2` nice-to-have).

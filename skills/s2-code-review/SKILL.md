@@ -13,7 +13,7 @@ Review a developer diff against its generated story spec (`<story>-spec.md` or i
 1. **Dev diff:** Determine the diff to review:
    - On a feature branch: `git diff <default_branch>...HEAD` (plus any uncommitted changes via `git diff` if reviewing pre-commit).
    - On the default branch or when specified: `git diff --staged` or `git diff`, or the commit range provided by the user.
-2. **Generated spec & story:** Locate the corresponding spec (`<story>-spec.md` or story in `_s2s-output/` / `stories.locations`), `_s2s-docs/project-context.md` (if present), and `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first). If no spec path was provided, infer from the branch name (`{story_id}-{slug}`) or modified files in `_s2s-output/`, or ask once if ambiguous.
+2. **Generated spec & story:** Locate the corresponding spec (`<story>-spec.md` or story in `_s2s-output/` / `stories.locations`), `_s2s-docs/project-context.md` (if present), any guidelines in `_s2s-docs/guidelines/` (if present), and `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first). If no spec path was provided, infer from the branch name (`{story_id}-{slug}`) or modified files in `_s2s-output/`, or ask once if ambiguous.
 
 ## Review Lenses
 

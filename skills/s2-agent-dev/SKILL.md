@@ -18,7 +18,7 @@ Implement a story cleanly from its approved spec using Test-Driven Development (
 1. **Prepare branch:**
    - Ensure you are not committing directly to `git.default_branch` (`main`/`master`). Create or checkout the story branch using `git.branch_pattern` (default `feat/{story_id}-{slug}`).
 2. **Understand context:**
-   - Read the story and spec (`_s2s-output/<story>-spec.md` or configured `stories.locations`), plus `_s2s-docs/project-context.md` (the minimal, token-efficient source of truth for stack, commands, and conventions) and `_s2s-docs/architecture.md` if present.
+   - Read the story and spec (`_s2s-output/<story>-spec.md` or configured `stories.locations`), plus `_s2s-docs/project-context.md` (the minimal, token-efficient source of truth for stack, commands, and conventions), any guidelines in `_s2s-docs/guidelines/`, and `_s2s-docs/architecture.md` if present.
    - In **brownfield** repos, inspect neighboring modules and tests to reuse existing helpers, types, error patterns, and test fixtures.
    - In **greenfield** repos, scaffold only the minimal project structure and dependencies required for the current story.
 3. **TDD Red-Green-Refactor:**

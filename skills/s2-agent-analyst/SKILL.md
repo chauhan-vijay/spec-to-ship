@@ -17,7 +17,8 @@ Establish shared understanding of the problem, users, constraints, and technical
 ## Workflow
 
 1. **Gather context:**
-   - Read `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first), `_s2s-docs/project-context.md`, the user's goal/prompt, and any existing docs (`README.md`, `_s2s-docs/`, `docs/`).
+   - Read `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first), `_s2s-docs/project-context.md`, any guidelines in `guidelines.dir` (`_s2s-docs/guidelines/`), the user's goal/prompt, and any existing docs (`README.md`, `_s2s-docs/`, `docs/`).
+   - If `[work_items].provider != "local"` or `[guidelines].sources` are configured and the user references a ticket/epic/page (or asks to pull requirements), fetch the requirement/document via the configured MCP/CLI/API instead of asking the user to paste it.
    - In **brownfield** mode, scan the repository structure, entry points, key modules, and dependencies to identify what already exists and what will be impacted.
 2. **Resolve critical unknowns:**
    - Ask concise, high-leverage clarifying questions only for ambiguities that cannot be answered from the repo (target users, success criteria, hard constraints, or scope boundaries).

@@ -11,8 +11,9 @@ Break epics, PRDs, or feature requests into small, vertical, independently deliv
 ## Workflow
 
 1. **Load context:**
-   - Read `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first) to determine `stories.locations` (default `_s2s-output`) and `stories.pending_statuses` (default `["ready", "pending", "todo", "backlog"]`).
-   - Read `{repo-root}/_s2s-docs/prd.md`, `{repo-root}/_s2s-docs/architecture.md`, `{repo-root}/_s2s-docs/project-context.md`, and any existing stories in `stories.locations` to avoid duplicate IDs or conflicting scope.
+   - Read `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first) to determine `stories.locations` (default `_s2s-output`), `stories.pending_statuses` (default `["ready", "pending", "todo", "backlog"]`), `[work_items]`, and `[guidelines]`.
+   - Read `{repo-root}/_s2s-docs/prd.md`, `{repo-root}/_s2s-docs/architecture.md`, `{repo-root}/_s2s-docs/project-context.md`, any guidelines in `_s2s-docs/guidelines/`, and any existing stories in `stories.locations` to avoid duplicate IDs or conflicting scope.
+   - If `[work_items].provider != "local"` and the user references external epics/tickets (or asks to pull backlog items), fetch them via the configured `[work_items]` transport instead of requiring manual input.
 2. **Slice into vertical stories:**
    - Each story must deliver end-to-end user or system value (not isolated horizontal layers unless justified by infrastructure setup in greenfield).
    - Keep each story small enough to implement, review, and verify in a single PR.

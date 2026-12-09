@@ -137,11 +137,48 @@ def detect_paths(repo_root: Path) -> dict[str, object]:
     }
 
 
+def detect_git_remote(repo_root: Path) -> dict[str, str]:
+    """Detect origin remote URL and infer the PR/git hosting provider."""
+    url = ""
+    try:
+        res = subprocess.run(
+            ["git", "-C", str(repo_root), "remote", "get-url", "origin"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if res.returncode == 0:
+            url = res.stdout.strip()
+    except OSError:
+        pass
+
+    lowered = url.lower()
+    if not lowered:
+        provider = "unknown"
+    elif "github.com" in lowered:
+        provider = "github"
+    elif "dev.azure.com" in lowered or "visualstudio.com" in lowered:
+        provider = "azure_devops"
+    elif "gitlab" in lowered:
+        provider = "gitlab"
+    elif "bitbucket" in lowered:
+        provider = "bitbucket"
+    else:
+        provider = "custom"
+
+    return {"remote_url": url, "pr_provider": provider}
+
+
 def detect_tools() -> list[str]:
-    """Return security and git CLIs available on PATH."""
+    """Return security, git, and connectivity CLIs available on PATH."""
     candidates = [
         "git",
         "gh",
+        "az",
+        "glab",
+        "acli",
+        "jira",
+        "linear",
         "npm",
         "pnpm",
         "yarn",
@@ -171,6 +208,7 @@ def main() -> int:
     result = {
         "repo_root": str(repo_root),
         "default_branch": detect_default_branch(repo_root),
+        "git_remote": detect_git_remote(repo_root),
         "stacks": stacks,
         "commands": commands,
         "available_tools": detect_tools(),

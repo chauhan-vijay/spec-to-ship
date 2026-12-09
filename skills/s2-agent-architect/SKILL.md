@@ -16,7 +16,7 @@ Design clean, pragmatic, maintainable system architecture for **greenfield** pro
 ## Workflow
 
 1. **Load context:**
-   - Read `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first), `{repo-root}/_s2s-docs/project-context.md`, `{repo-root}/_s2s-docs/prd.md`, and `{repo-root}/_s2s-docs/brief.md`.
+   - Read `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first), `{repo-root}/_s2s-docs/project-context.md`, any architectural/security guidelines in `guidelines.dir` (`_s2s-docs/guidelines/`), `{repo-root}/_s2s-docs/prd.md`, and `{repo-root}/_s2s-docs/brief.md`.
    - In **brownfield** repos, inspect directory layout, entry points, data schemas, API routes, and test configuration.
 2. **Design the architecture:**
    - **System & Module Boundaries:** Components, responsibilities, and dependency direction.

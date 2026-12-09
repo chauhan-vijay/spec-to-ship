@@ -29,6 +29,7 @@ npx skills add chauhan-vijay/spec-to-ship --skill '*'
 Open your AI assistant and run **`s2-assistant`** first. It checks whether your project is already configured and walks you through a quick, confirmed setup:
 - **Existing project (Brownfield):** Reviews your codebase, summarizes your stack and conventions for confirmation, and saves your project profile and minimal context.
 - **New project (Greenfield):** Asks for your project details one by one, shares a summary for confirmation, and saves your starting setup.
+- **Connectivity & Guidelines (Optional):** Configures work item management (Jira, Azure DevOps, GitHub Issues, Linear, or custom via MCP/CLI/API), PR hosting (`gh`, `az`, `glab`, Bitbucket, MCP, or custom), and pulls or pastes team guidelines (Confluence, Notion, Wiki, or pasted docs) into `_s2s-docs/guidelines/` so `s2-build` and other skills can pull requirements directly.
 
 ### 3. Build and ship
 

@@ -25,9 +25,31 @@ template = "_s2s/templates/changelog.md"
 section = "Unreleased"
 
 [pr]
+provider = "{pr_provider}" # auto | github | azure_devops | gitlab | bitbucket | custom | manual
+transport = "{pr_transport}" # auto | cli | mcp | manual
+mcp_server = ""
 template = "{pr_template_path}"
 draft = false
 auto_labels = []
+custom_instructions = ""
+
+[work_items]
+provider = "{work_item_provider}" # local | jira | azure_devops | github | linear | custom
+transport = "{work_item_transport}" # local | mcp | cli | api
+mcp_server = ""
+project = "" # e.g. Jira key "PROJ", ADO "Org/Project", GitHub "owner/repo", Linear team
+base_url = "" # Optional non-secret URL; never store tokens or passwords in this file
+auth_env = "" # Optional env-var name for API auth (e.g. JIRA_API_TOKEN)
+sync_mode = "pull_only" # pull_only | pull_and_update
+status_on_start = "In Progress"
+status_on_pr = "In Review"
+status_on_done = "Done"
+comment_on_pr = true
+custom_instructions = ""
+
+[guidelines]
+dir = "_s2s-docs/guidelines"
+sources = [] # e.g. ["confluence:ENG/Coding-Standards", "pasted:security-guidelines.md"]
 
 [verification]
 unit_test_cmd = "{unit_test_cmd}"
