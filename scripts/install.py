@@ -61,7 +61,7 @@ def scaffold_skill(
         f"# {title}\n\n"
         f"Describe the purpose and scope of `{skill_name}`.\n\n"
         f"## Workflow\n\n"
-        f"1. **Gather context:** Inspect relevant files and `.s2/profile.toml` if present.\n"
+        f"1. **Gather context:** Check `_s2s/profile.toml` (if missing, ask the user to run `s2-assistant` first) and inspect relevant files.\n"
         f"2. **Execute:** Perform the core task and verify outputs.\n\n"
         f"## Done Criteria\n\n"
         f"- Output is verified and ready for the next step.\n"

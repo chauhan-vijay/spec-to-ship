@@ -10,11 +10,11 @@ Independently verify that the implemented story satisfies every Acceptance Crite
 
 ## Workflow
 
-1. **Load spec & diff:**
-   - Read the story and spec (`Acceptance Criteria`, `Test Plan`, `Security & Edge Cases`).
+1. **Load profile, spec & diff:**
+   - Read `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first) and the story/spec (`Acceptance Criteria`, `Test Plan`, `Security & Edge Cases`).
    - Inspect `git diff <default_branch>...HEAD` to see all modified/added behavior and identify regression surfaces.
 2. **Design & run verification suite:**
-   - Run `verification.unit_test_cmd` from `.s2/profile.toml` (if present) to confirm baseline unit tests pass.
+   - Run `verification.unit_test_cmd` from `_s2s/profile.toml` (if configured) to confirm baseline unit tests pass.
    - Run `verification.e2e_test_cmd` if configured.
    - If no E2E/integration suite exists yet (common in **greenfield** or early **brownfield** stories), write or execute targeted integration/smoke tests covering each Acceptance Criterion end-to-end (CLI invocation, HTTP/API round-trip, or UI/browser flow as applicable).
 3. **Probe edge cases & regressions:**

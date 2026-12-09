@@ -11,18 +11,18 @@ Break epics, PRDs, or feature requests into small, vertical, independently deliv
 ## Workflow
 
 1. **Load context:**
-   - Read `.s2/profile.toml` if present to determine `stories.locations` (default `implementation-artifacts`) and `stories.pending_statuses` (default `["ready", "pending", "todo", "backlog"]`).
-   - Read `{repo-root}/docs/prd.md`, `{repo-root}/docs/architecture.md`, `{repo-root}/docs/project-context.md`, and any existing stories in `stories.locations` to avoid duplicate IDs or conflicting scope.
+   - Read `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first) to determine `stories.locations` (default `_s2s-output`) and `stories.pending_statuses` (default `["ready", "pending", "todo", "backlog"]`).
+   - Read `{repo-root}/_s2s-docs/prd.md`, `{repo-root}/_s2s-docs/architecture.md`, `{repo-root}/_s2s-docs/project-context.md`, and any existing stories in `stories.locations` to avoid duplicate IDs or conflicting scope.
 2. **Slice into vertical stories:**
    - Each story must deliver end-to-end user or system value (not isolated horizontal layers unless justified by infrastructure setup in greenfield).
    - Keep each story small enough to implement, review, and verify in a single PR.
    - Order stories by dependency and priority (`P0` -> `P1` -> `P2`).
 3. **Author each story file:**
-   - Write to `<story_dir>/<id>-<slug>.md` (default `implementation-artifacts/001-user-login.md`) with:
+   - Write to `<story_dir>/<id>-<slug>.md` (default `_s2s-output/001-user-login.md`) with:
      - **Metadata:** `ID`, `Title`, `Status` (`ready` or `backlog`), `Priority`, `Epic`, `Dependencies`.
      - **User Story / Problem:** Who needs this, what they need, and why.
      - **Acceptance Criteria:** Numbered, testable criteria (Given/When/Then or concrete verifiable checklist) covering happy path, validation/error cases, and edge cases.
-     - **Technical Notes & Constraints:** References to `docs/architecture.md` or affected brownfield modules.
+     - **Technical Notes & Constraints:** References to `_s2s-docs/architecture.md` or affected brownfield modules.
      - **Out of Scope:** Explicit boundaries to prevent scope creep.
 4. **Definition of Ready (DoR) Check:**
    - Verify every `ready` story has: clear value, testable Acceptance Criteria, resolved dependencies, and no hidden architectural unknowns. Mark stories needing clarification as `backlog` with open questions listed.

@@ -54,10 +54,18 @@ class TestDetectProfile(unittest.TestCase):
             paths = detect_profile.detect_paths(root)
             self.assertEqual(stacks, [])
             self.assertEqual(cmds, {})
-            self.assertEqual(paths["story_locations"], ["implementation-artifacts"])
-            self.assertEqual(paths["docs_dir"], "docs")
-            self.assertEqual(paths["implement_dir"], "implementation-artifacts")
+            self.assertEqual(paths["story_locations"], ["_s2s-output"])
+            self.assertEqual(paths["pr_template_path"], "_s2s/templates/pr.md")
+            self.assertEqual(paths["docs_dir"], "_s2s-docs")
+            self.assertEqual(paths["implement_dir"], "_s2s-output")
             self.assertFalse(paths["bmad_present"])
+
+    def test_detects_s2s_output_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "_s2s-output").mkdir(parents=True)
+            paths = detect_profile.detect_paths(root)
+            self.assertEqual(paths["story_locations"], ["_s2s-output"])
 
 
 if __name__ == "__main__":

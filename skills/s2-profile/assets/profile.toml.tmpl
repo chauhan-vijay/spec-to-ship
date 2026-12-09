@@ -8,20 +8,20 @@ commit_style = "conventional" # conventional | plain
 commit_scope_from_story = true
 
 [artifacts]
-docs_dir = "docs"
-implement_dir = "implementation-artifacts"
-project_context = "docs/project-context.md"
+docs_dir = "_s2s-docs"
+implement_dir = "_s2s-output"
+project_context = "_s2s-docs/project-context.md"
 
 [stories]
 locations = {story_locations}
 pending_statuses = ["ready", "pending", "todo", "backlog"]
 spec_mode = "sibling" # sibling (<story>-spec.md) | inline
-spec_template = ".s2/templates/spec.md"
+spec_template = "_s2s/templates/spec.md"
 
 [changelog]
 enabled = true
 path = "{changelog_path}"
-template = ".s2/templates/changelog.md"
+template = "_s2s/templates/changelog.md"
 section = "Unreleased"
 
 [pr]

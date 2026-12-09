@@ -12,13 +12,13 @@ End-to-end story and feature orchestrator for **greenfield** and **brownfield** 
 
 0. **Optional Discovery & Backlog Bootstrap (Greenfield or New Feature):**
    - If the user provides a raw idea/feature instead of a story, or no stories exist in `stories.locations`:
-     - Run `s2-agent-analyst` (`docs/brief.md`, `docs/project-context.md`) -> `s2-agent-pm` (`docs/prd.md`) -> `s2-agent-architect` (`docs/architecture.md`) -> `s2-agent-po` (`implementation-artifacts/`).
+     - Run `s2-agent-analyst` (`_s2s-docs/brief.md`, `_s2s-docs/project-context.md`) -> `s2-agent-pm` (`_s2s-docs/prd.md`) -> `s2-agent-architect` (`_s2s-docs/architecture.md`) -> `s2-agent-po` (`_s2s-output/`).
    - Skip directly to Phase 1 when a story already exists.
 1. **Profile & Story Resolution:**
-   - Load `{repo-root}/.s2/profile.toml`. If missing, invoke `s2-profile` to generate it and `.s2/templates/` before proceeding.
+   - Load `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first) and `_s2s-docs/project-context.md`.
    - If the user passed a story path/ID, load it; otherwise scan `stories.locations` for the highest-priority pending story matching `stories.pending_statuses` and confirm the selection if ambiguous.
 2. **Spec & Grill Gate:**
-   - Create or update the spec file in `implementation-artifacts/` (`spec_mode = "sibling"` -> `<story-stem>-spec.md`, or inline section) using `.s2/templates/spec.md` when present.
+   - Create or update the spec file in `_s2s-output/` (`spec_mode = "sibling"` -> `<story-stem>-spec.md`, or inline section) using `_s2s/templates/spec.md` when present.
    - Unless `--auto` is passed and the spec status is already `Approved`, invoke `s2-grill` to resolve open design questions and edge cases with the user and record settled decisions in the spec.
 3. **Branch & Implementation (`s2-agent-dev`):**
    - Create/checkout the story branch from `git.default_branch` using `git.branch_pattern`.

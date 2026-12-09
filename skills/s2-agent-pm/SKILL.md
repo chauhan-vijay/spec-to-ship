@@ -11,8 +11,8 @@ Translate a discovery brief or product goal into an actionable Product Requireme
 ## Workflow
 
 1. **Load inputs:**
-   - Read `{repo-root}/docs/brief.md` (if present), `.s2/profile.toml` (if present), and any user-provided goals or existing roadmap/docs.
-   - If neither `docs/brief.md` nor clear requirements exist, run `s2-agent-analyst` first or gather the problem, users, and constraints directly.
+   - Read `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first), `_s2s-docs/project-context.md`, `{repo-root}/_s2s-docs/brief.md` (if present), and any user-provided goals or existing roadmap/docs.
+   - If neither `_s2s-docs/brief.md` nor clear requirements exist, run `s2-agent-analyst` first or gather the problem, users, and constraints directly.
 2. **Define functional & non-functional requirements:**
    - Break the goal into clear capabilities with priority (`P0` must-have, `P1` should-have, `P2` nice-to-have).
    - Capture non-functional requirements (latency, reliability, security, compatibility, observability).
@@ -22,7 +22,7 @@ Translate a discovery brief or product goal into an actionable Product Requireme
    - Define **Milestones / Releases** (e.g., MVP, v1.1) with clear exit criteria and out-of-scope items.
    - Identify cross-epic dependencies, external blockers, and delivery risks with mitigations.
 4. **Write the PRD:**
-   - Save `{repo-root}/docs/prd.md` with:
+   - Save `{repo-root}/_s2s-docs/prd.md` with:
      - **Overview & Objectives**
      - **Requirements (`P0`/`P1`/`P2` + Non-Functional)**
      - **Epics & Milestones** (with dependency order)
@@ -33,4 +33,4 @@ Translate a discovery brief or product goal into an actionable Product Requireme
 
 ## Done Criteria
 
-- `docs/prd.md` is written with prioritized requirements, dependency-ordered epics, explicit non-goals, and verifiable release criteria.
+- `_s2s-docs/prd.md` is written with prioritized requirements, dependency-ordered epics, explicit non-goals, and verifiable release criteria.

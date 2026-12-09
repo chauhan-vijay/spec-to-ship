@@ -11,7 +11,7 @@ Perform both automated dependency/vulnerability scanning (CVE/CVA) and code-leve
 ## Workflow
 
 1. **Auto-detect stack & run CVE/CVA scanners:**
-   Run `uv run "{skill-root}/scripts/detect_and_scan.py" --repo-root "{repo-root}"` (or `python3` if `uv` is unavailable).
+   Check `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first), then run `uv run "{skill-root}/scripts/detect_and_scan.py" --repo-root "{repo-root}"` (or `python3` if `uv` is unavailable).
    It detects `npm`/`pnpm`/`yarn`, `cargo-audit`, `pip-audit`, `govulncheck`, and optional `osv-scanner`, `gitleaks`, `trivy`, and `semgrep` on `PATH`, runs what is available, and reports skipped tools cleanly.
 2. **Code-level OWASP & SAST review:**
    Inspect `git diff` against the default branch (or the target files) for:
@@ -23,4 +23,4 @@ Perform both automated dependency/vulnerability scanning (CVE/CVA) and code-leve
 3. **Triage & report:**
    Classify every finding by severity (`Critical`, `High`, `Medium`, `Low`) with exact `file:line`, vulnerability class/CVE ID, exploitability, and concrete remediation. State clearly which automated scanners ran and which were skipped due to missing binaries.
    - When invoked standalone: present the report and offer to fix `Critical`/`High` findings.
-   - When invoked by `s2-build`: fix `Critical`/`High` findings (and any `fail_on_severity` matches from `.s2/profile.toml`) before proceeding to E2E and shipping.
+   - When invoked by `s2-build`: fix `Critical`/`High` findings (and any `fail_on_severity` matches from `_s2s/profile.toml`) before proceeding to E2E and shipping.

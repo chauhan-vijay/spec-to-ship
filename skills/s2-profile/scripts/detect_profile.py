@@ -2,7 +2,7 @@
 # /// script
 # requires-python = ">=3.11"
 # ///
-"""Auto-detect repository traits for .s2/profile.toml generation."""
+"""Auto-detect repository traits for _s2s/profile.toml generation."""
 
 from __future__ import annotations
 
@@ -102,10 +102,10 @@ def detect_paths(repo_root: Path) -> dict[str, object]:
     story_dirs = [
         p
         for p in (
+            "_s2s-output",
             "implementation-artifacts",
             "docs/stories",
             "stories",
-            ".s2/stories",
             "_bmad-output",
         )
         if (repo_root / p).exists()
@@ -120,17 +120,17 @@ def detect_paths(repo_root: Path) -> dict[str, object]:
             for p in (
                 ".github/pull_request_template.md",
                 ".github/PULL_REQUEST_TEMPLATE.md",
-                ".s2/templates/pr.md",
+                "_s2s/templates/pr.md",
             )
             if (repo_root / p).is_file()
         ),
-        ".s2/templates/pr.md",
+        "_s2s/templates/pr.md",
     )
     bmad_present = (repo_root / "_bmad").is_dir()
     return {
-        "story_locations": story_dirs or ["implementation-artifacts"],
-        "docs_dir": "docs",
-        "implement_dir": "implementation-artifacts",
+        "story_locations": story_dirs or ["_s2s-output"],
+        "docs_dir": "_s2s-docs",
+        "implement_dir": "_s2s-output",
         "changelog_path": changelog,
         "pr_template_path": pr_template,
         "bmad_present": bmad_present,

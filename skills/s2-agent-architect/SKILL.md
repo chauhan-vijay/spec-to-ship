@@ -16,7 +16,7 @@ Design clean, pragmatic, maintainable system architecture for **greenfield** pro
 ## Workflow
 
 1. **Load context:**
-   - Read `{repo-root}/docs/prd.md`, `{repo-root}/docs/brief.md`, `{repo-root}/docs/project-context.md`, and `.s2/profile.toml` when present.
+   - Read `{repo-root}/_s2s/profile.toml` (if missing, stop and ask the user to run `s2-assistant` first), `{repo-root}/_s2s-docs/project-context.md`, `{repo-root}/_s2s-docs/prd.md`, and `{repo-root}/_s2s-docs/brief.md`.
    - In **brownfield** repos, inspect directory layout, entry points, data schemas, API routes, and test configuration.
 2. **Design the architecture:**
    - **System & Module Boundaries:** Components, responsibilities, and dependency direction.
@@ -26,12 +26,12 @@ Design clean, pragmatic, maintainable system architecture for **greenfield** pro
    - **Testability:** How unit, integration, and E2E tests will verify the design.
 3. **Record Architecture Decision Records (ADRs):**
    - For every consequential choice (framework, database, protocol, state pattern, breaking migration), record: Decision, Context, Alternatives Considered, and Trade-offs.
-4. **Write `{repo-root}/docs/architecture.md` & update `docs/project-context.md`:**
-   - Save the architecture doc (including a concise Mermaid component/data-flow diagram if helpful) and any standalone ADRs under `docs/adr/` if the repo uses them.
-   - Update `{repo-root}/docs/project-context.md` with the settled framework, database/ORM, unit/E2E test strategy, and repo conventions.
+4. **Write `{repo-root}/_s2s-docs/architecture.md` & update `_s2s-docs/project-context.md`:**
+   - Save the architecture doc (including a concise Mermaid component/data-flow diagram if helpful) and any standalone ADRs under `_s2s-docs/adr/` if the repo uses them.
+   - Update `{repo-root}/_s2s-docs/project-context.md` (or `artifacts.project_context` from `_s2s/profile.toml`) with the settled framework, database/ORM, unit/E2E test strategy, and repo conventions—keeping it minimal (<40 lines, terse bullets) to keep token usage low.
 5. **Handoff:**
    - Recommend `s2-agent-po` to slice the PRD and architecture into vertical, implementation-ready stories.
 
 ## Done Criteria
 
-- `docs/architecture.md` is written, consistent with `docs/prd.md` and the codebase, with explicit interfaces, security boundaries, and ADRs for key trade-offs.
+- `_s2s-docs/architecture.md` is written, consistent with `_s2s-docs/prd.md` and the codebase, with explicit interfaces, security boundaries, and ADRs for key trade-offs.

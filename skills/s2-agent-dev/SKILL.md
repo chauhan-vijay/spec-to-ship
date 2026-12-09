@@ -10,15 +10,15 @@ Implement a story cleanly from its approved spec using Test-Driven Development (
 
 ## Preconditions
 
+- `_s2s/profile.toml` is loaded for `git.default_branch`, `git.branch_pattern`, and `verification.*` commands (if missing, stop and ask the user to run `s2-assistant` first).
 - A story file and spec (`<story>-spec.md` or inline spec) exist. If the spec is still `Draft` with unresolved design questions, run `s2-grill` first (unless explicitly running in `--auto` mode with an `Approved` spec).
-- `.s2/profile.toml` is loaded if present for `git.default_branch`, `git.branch_pattern`, and `verification.*` commands.
 
 ## Workflow
 
 1. **Prepare branch:**
    - Ensure you are not committing directly to `git.default_branch` (`main`/`master`). Create or checkout the story branch using `git.branch_pattern` (default `feat/{story_id}-{slug}`).
 2. **Understand context:**
-   - Read the story and spec (`implementation-artifacts/<story>-spec.md` or configured `stories.locations`), plus `docs/project-context.md` and `docs/architecture.md` if present.
+   - Read the story and spec (`_s2s-output/<story>-spec.md` or configured `stories.locations`), plus `_s2s-docs/project-context.md` (the minimal, token-efficient source of truth for stack, commands, and conventions) and `_s2s-docs/architecture.md` if present.
    - In **brownfield** repos, inspect neighboring modules and tests to reuse existing helpers, types, error patterns, and test fixtures.
    - In **greenfield** repos, scaffold only the minimal project structure and dependencies required for the current story.
 3. **TDD Red-Green-Refactor:**
