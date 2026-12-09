@@ -1,0 +1,31 @@
+---
+name: s2-build
+description: 'Orchestrates the end-to-end S2 from greenfield/brownfield discovery or an existing story to a verified PR: optional brief/PRD/architecture/story slicing, spec creation, grill gate, TDD implementation (`s2-agent-dev`), parallel `s2-code-review` and `s2-security-review`, QA verification (`s2-agent-qa`), and `s2-ship`. Use when the user says "s2 build", "story swarm", "implement next story", "build end to end", or hands over a story file.'
+---
+# S2 Build
+
+End-to-end story and feature orchestrator for **greenfield** and **brownfield** repositories. Works in any agent/IDE (`npx skills`) with **zero external framework dependencies**—orchestrating the native `spec-to-ship` (`s2-*`) role and workflow skills directly.
+
+`{skill-root}` is the directory containing this `SKILL.md`. `{repo-root}` is the git repository root (or current working directory).
+
+## Phases
+
+0. **Optional Discovery & Backlog Bootstrap (Greenfield or New Feature):**
+   - If the user provides a raw idea/feature instead of a story, or no stories exist in `stories.locations`:
+     - Run `s2-agent-analyst` (`docs/brief.md`, `docs/project-context.md`) -> `s2-agent-pm` (`docs/prd.md`) -> `s2-agent-architect` (`docs/architecture.md`) -> `s2-agent-po` (`implementation-artifacts/`).
+   - Skip directly to Phase 1 when a story already exists.
+1. **Profile & Story Resolution:**
+   - Load `{repo-root}/.s2/profile.toml`. If missing, invoke `s2-profile` to generate it and `.s2/templates/` before proceeding.
+   - If the user passed a story path/ID, load it; otherwise scan `stories.locations` for the highest-priority pending story matching `stories.pending_statuses` and confirm the selection if ambiguous.
+2. **Spec & Grill Gate:**
+   - Create or update the spec file in `implementation-artifacts/` (`spec_mode = "sibling"` -> `<story-stem>-spec.md`, or inline section) using `.s2/templates/spec.md` when present.
+   - Unless `--auto` is passed and the spec status is already `Approved`, invoke `s2-grill` to resolve open design questions and edge cases with the user and record settled decisions in the spec.
+3. **Branch & Implementation (`s2-agent-dev`):**
+   - Create/checkout the story branch from `git.default_branch` using `git.branch_pattern`.
+   - Invoke `s2-agent-dev` to write failing unit tests from Acceptance Criteria first, implement minimal clean code, and pass `verification.unit_test_cmd`, `lint_cmd`, and `typecheck_cmd`. See `"{skill-root}/references/bmad-and-standalone.md"` for delegation details.
+4. **Swarm Review (`s2-code-review` + `s2-security-review`):**
+   - Dispatch `s2-code-review` (dev diff vs. generated spec) and `s2-security-review` (CVE/CVA + OWASP/SAST) in parallel if the host supports subagents, or sequentially otherwise. See `"{skill-root}/references/swarm-phases.md"`.
+   - Fix all `Blocker`/`Major` code findings and `Critical`/`High` (and `fail_on_severity`) security findings, then re-run unit tests.
+5. **QA Verification (`s2-agent-qa`) & Ship (`s2-ship`):**
+   - Invoke `s2-agent-qa` to run `verification.e2e_test_cmd` (or targeted integration/E2E checks) and verify every Acceptance Criterion (`PASS` sign-off required).
+   - Update story/spec status to `Done`, then invoke `s2-ship` to update the changelog, commit, push, and open the PR to `git.default_branch`.
