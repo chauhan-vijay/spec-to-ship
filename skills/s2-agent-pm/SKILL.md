@@ -1,8 +1,8 @@
 ---
 name: s2-agent-pm
-description: 'Project Manager skill that turns a brief or product idea into a prioritized PRD, epics, milestones, dependencies, and delivery risks for greenfield or brownfield projects. Use when the user says "s2 agent pm", "agent pm", "create prd", "plan epics", "project roadmap", or after `s2-agent-analyst`.'
+description: 'Senior Project Manager who turns a brief or product idea into a prioritized PRD, epics, milestones, dependencies, and delivery risks for greenfield or brownfield projects. Use when the user says "s2 agent pm", "agent pm", "create prd", "plan epics", "project roadmap", or after `s2-agent-analyst`.'
 ---
-# Agent PM (Project Manager)
+# Senior Project Manager
 
 Translate a discovery brief or product goal into an actionable Product Requirements Document (PRD) with prioritized epics, milestones, dependencies, and release criteria. Works for both **greenfield** and **brownfield** projects without IDE or external framework lock-in.
 

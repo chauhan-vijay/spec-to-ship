@@ -21,11 +21,11 @@ End-to-end story and feature orchestrator for **greenfield** and **brownfield** 
      - If the user passed an external work item ID/key/URL (e.g., Jira `PROJ-123`, ADO `#456`, GitHub `#12`, Linear `ENG-42`)—or `[work_items].provider != "local"` and no local pending story is selected—pull the work item (title, description, acceptance criteria, comments, linked epic/docs) via the configured `[work_items]` `transport` (`mcp`, `cli`, or `api` with `auth_env`), and materialize it as `_s2s-output/<id>-<slug>.md` (with `External ID`, `External URL`, and `Provider` metadata). If `[work_items].sync_mode == "pull_and_update"`, transition the external work item to `status_on_start`.
      - Otherwise, scan `stories.locations` for the highest-priority pending story matching `stories.pending_statuses` and confirm the selection if ambiguous.
 2. **Spec & Grill Gate:**
-   - Create or update the spec file in `_s2s-output/` (`spec_mode = "sibling"` -> `<story-stem>-spec.md`, or inline section) using `_s2s/templates/spec.md` when present.
-   - Unless `--auto` is passed and the spec status is already `Approved`, invoke `s2-grill` to resolve open design questions and edge cases with the user and record settled decisions in the spec.
+   - Invoke `s2-agent-architect` (or create/update `<story-stem>-spec.md` / inline spec using `_s2s/templates/spec.md` when present) to validate the story file and produce the technical spec document in `_s2s-output/`.
+   - Unless `--auto` is passed and the spec status is already `Approved`, invoke `s2-grill` (with user approval when running standalone) to resolve open design questions and edge cases with the user and record settled decisions in the spec.
 3. **Branch & Implementation (`s2-agent-dev`):**
    - Create/checkout the story branch from `git.default_branch` using `git.branch_pattern`.
-   - Invoke `s2-agent-dev` to write failing unit tests from Acceptance Criteria first, implement minimal clean code, and pass `verification.unit_test_cmd`, `lint_cmd`, and `typecheck_cmd`. See `"{skill-root}/references/bmad-and-standalone.md"` for delegation details.
+   - Invoke `s2-agent-dev` to write failing unit tests from Acceptance Criteria first, implement minimal clean code, and pass `verification.unit_test_cmd`, `lint_cmd`, and `typecheck_cmd`.
 4. **Swarm Review (`s2-code-review` + `s2-security-review`):**
    - Dispatch `s2-code-review` (dev diff vs. generated spec) and `s2-security-review` (CVE/CVA + OWASP/SAST) in parallel if the host supports subagents, or sequentially otherwise. See `"{skill-root}/references/swarm-phases.md"`.
    - Fix all `Blocker`/`Major` code findings and `Critical`/`High` (and `fail_on_severity`) security findings, then re-run unit tests.

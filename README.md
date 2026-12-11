@@ -44,16 +44,16 @@ Once set up, **`s2-assistant`** recommends the exact skill to run next based on 
 | Skill | Stage | What It Does |
 | --- | --- | --- |
 | `s2-assistant` | Getting Started | Sets up your project profile, templates, and context with confirmation, then guides you to the right next skill. |
-| `s2-agent-analyst` | Discovery | Defines the problem, target users, scope boundaries, and impact on existing systems. |
-| `s2-agent-pm` | Planning | Turns the brief into prioritized requirements, epics, milestones, and delivery risks. |
-| `s2-agent-architect` | Design | Designs system boundaries, data models, interfaces, and key technical decisions. |
-| `s2-agent-po` | Backlog | Breaks plans into small, independently deliverable stories with clear acceptance criteria. |
+| `s2-agent-analyst` | Discovery & Story | **Senior Business & Technical Analyst** — Gathers context, optionally runs `s2-grill` with user approval, and creates the story file (and discovery brief when needed). |
+| `s2-agent-pm` | Planning | **Senior Project Manager** — Turns the brief into prioritized requirements, epics, milestones, and delivery risks. |
+| `s2-agent-architect` | Spec & Design | **Principal Software Architect** — Validates a story file and creates its technical spec (`<story>-spec.md`), optionally invoking `s2-grill` with user approval; also designs system architecture and ADRs. |
+| `s2-agent-po` | Backlog | **Senior Product Owner** — Breaks plans into small, independently deliverable stories with clear acceptance criteria. |
 | `s2-build` | Delivery | Orchestrates end-to-end story delivery from spec review through release. |
 | `s2-grill` | Quality Gate | Resolves open questions and edge cases with you before implementation begins. |
-| `s2-agent-dev` | Build | Implements each story with automated tests following your project's standards. |
+| `s2-agent-dev` | Build | **Senior Software Engineer** — Implements each story with automated tests following your project's standards. |
 | `s2-code-review` | Quality Gate | Reviews changes against the agreed spec, acceptance criteria, and quality standards. |
 | `s2-security-review` | Quality Gate | Checks dependencies and code changes for vulnerabilities and security risks. |
-| `s2-agent-qa` | Quality Gate | Verifies every acceptance criterion and issues a clear `PASS` or `FAIL` sign-off. |
+| `s2-agent-qa` | Quality Gate | **Senior QA Engineer** — Verifies every acceptance criterion and issues a clear `PASS` or `FAIL` sign-off. |
 | `s2-ship` | Release | Updates release notes, packages verified work, and prepares the pull request. |
 
 ---

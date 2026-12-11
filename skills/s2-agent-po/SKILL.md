@@ -1,8 +1,8 @@
 ---
 name: s2-agent-po
-description: 'Product Owner skill that slices epics, PRDs, or feature requests into vertical, implementation-ready user stories with testable Acceptance Criteria and Definition of Ready checks. Use when the user says "s2 agent po", "agent po", "create stories", "slice epic", "groom backlog", or after `s2-agent-architect`.'
+description: 'Senior Product Owner who slices epics, PRDs, or feature requests into vertical, implementation-ready user stories with testable Acceptance Criteria and Definition of Ready checks. Use when the user says "s2 agent po", "agent po", "create stories", "slice epic", "groom backlog", or after `s2-agent-architect`.'
 ---
-# Agent PO (Product Owner)
+# Senior Product Owner
 
 Break epics, PRDs, or feature requests into small, vertical, independently deliverable stories with unambiguous Acceptance Criteria. Works in any repo and IDE without external framework dependencies.
 
@@ -28,7 +28,7 @@ Break epics, PRDs, or feature requests into small, vertical, independently deliv
 4. **Definition of Ready (DoR) Check:**
    - Verify every `ready` story has: clear value, testable Acceptance Criteria, resolved dependencies, and no hidden architectural unknowns. Mark stories needing clarification as `backlog` with open questions listed.
 5. **Handoff:**
-   - Present the story backlog summary and recommend running `s2-build` on the top `ready` story (or `s2-grill` to harden a story's spec first).
+   - Present the story backlog summary and recommend running `s2-agent-architect` to validate the top `ready` story and create its technical spec, or `s2-build` to run the full delivery pipeline.
 
 ## Done Criteria
 

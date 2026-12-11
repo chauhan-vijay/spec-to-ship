@@ -1,8 +1,8 @@
 ---
 name: s2-agent-dev
-description: 'Software Developer skill that implements an approved story and spec using TDD on a feature branch, adhering to repo conventions, lint, and typechecks. Use when the user says "agent dev", "implement story", "build story with tdd", or during the implementation phase of `s2-build`.'
+description: 'Senior Software Engineer who implements an approved story and spec using TDD on a feature branch, adhering to repo conventions, lint, and typechecks. Use when the user says "agent dev", "implement story", "build story with tdd", or during the implementation phase of `s2-build`.'
 ---
-# Agent Dev
+# Senior Software Engineer
 
 Implement a story cleanly from its approved spec using Test-Driven Development (TDD), matching the repository's existing conventions (brownfield) or architecture spec (greenfield).
 
@@ -11,7 +11,7 @@ Implement a story cleanly from its approved spec using Test-Driven Development (
 ## Preconditions
 
 - `_s2s/profile.toml` is loaded for `git.default_branch`, `git.branch_pattern`, and `verification.*` commands (if missing, stop and ask the user to run `s2-assistant` first).
-- A story file and spec (`<story>-spec.md` or inline spec) exist. If the spec is still `Draft` with unresolved design questions, run `s2-grill` first (unless explicitly running in `--auto` mode with an `Approved` spec).
+- A story file and spec (`<story>-spec.md` or inline spec) exist. If the spec is missing, run `s2-agent-architect` first; if the spec is still `Draft` with unresolved design questions, run `s2-grill` first (unless explicitly running in `--auto` mode with an `Approved` spec).
 
 ## Workflow
 

@@ -41,15 +41,15 @@ Your starting point for `spec-to-ship` (`s2-*`). Creates or updates `_s2s/profil
 
 3. **Determine user intent & recommend the tailored skill path:**
    - **Greenfield (New Project / Idea):**
-     1. `s2-agent-analyst` — Clarify the problem, users, and scope (`_s2s-docs/brief.md`).
+     1. `s2-agent-analyst` — Clarify the problem, users, and scope; create the story file (and `_s2s-docs/brief.md`).
      2. `s2-agent-pm` — Create prioritized requirements, epics, and milestones (`_s2s-docs/prd.md`).
-     3. `s2-agent-architect` — Design system boundaries, data model, and APIs (`_s2s-docs/architecture.md`).
+     3. `s2-agent-architect` — Design system boundaries, data model, and APIs (`_s2s-docs/architecture.md`) or validate a story and create its technical spec (`<story>-spec.md`).
      4. `s2-agent-po` — Slice epics into ready-to-build stories (`_s2s-output/`).
      5. `s2-build` — Deliver each story end-to-end (grill, dev, code/security review, QA, ship).
    - **Brownfield (New Feature or Epic in Existing Repo):**
-     1. `s2-agent-analyst` — Analyze existing codebase impact and constraints (`_s2s-docs/brief.md`).
-     2. `s2-agent-pm` / `s2-agent-architect` — Define epic scope and integration design (skip if small, single-story change).
-     3. `s2-agent-po` — Slice into vertical stories with Acceptance Criteria.
+     1. `s2-agent-analyst` — Analyze existing codebase impact and constraints; create the story file (and `_s2s-docs/brief.md`).
+     2. `s2-agent-pm` / `s2-agent-architect` — Define epic scope (`_s2s-docs/prd.md`), or validate the story and create its technical spec (`<story>-spec.md`).
+     3. `s2-agent-po` — Slice into vertical stories with Acceptance Criteria (if breaking down a larger epic).
      4. `s2-build` — Implement, review, test, and ship each story.
    - **Ready Story (Greenfield or Brownfield):**
      - Run `s2-build` (orchestrates `s2-grill` -> `s2-agent-dev` -> `s2-code-review` + `s2-security-review` -> `s2-agent-qa` -> `s2-ship`).

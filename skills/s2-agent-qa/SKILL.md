@@ -1,8 +1,8 @@
 ---
 name: s2-agent-qa
-description: 'QA Engineer skill that verifies a story or release against Acceptance Criteria via integration/E2E tests, edge-case probing, and regression checks, issuing a PASS/FAIL sign-off. Use when the user says "agent qa", "qa verify", "run e2e verification", or during the QA gate of `s2-build`.'
+description: 'Senior QA Engineer who verifies a story or release against Acceptance Criteria via integration/E2E tests, edge-case probing, and regression checks, issuing a PASS/FAIL sign-off. Use when the user says "agent qa", "qa verify", "run e2e verification", or during the QA gate of `s2-build`.'
 ---
-# Agent QA
+# Senior QA Engineer
 
 Independently verify that the implemented story satisfies every Acceptance Criterion, handles failure/edge cases, and introduces no regressions before shipping.
 
